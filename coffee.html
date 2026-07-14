@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Haven Coffee</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Background */
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 8%;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    position:fixed;
+    width:100%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#f5c16c;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#f5c16c;
+}
+
+/* Hero Content */
+.content{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.content h1{
+    font-size:80px;
+    margin-bottom:20px;
+}
+
+.content span{
+    color:#f5c16c;
+}
+
+.content p{
+    max-width:700px;
+    font-size:22px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#f5c16c;
+    color:#222;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* Coffee Cards */
+.menu{
+    padding:80px 8%;
+    background:#1b120d;
+    text-align:center;
+}
+
+.menu h2{
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:300px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-15px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#f5c16c;
+    font-size:24px;
+    margin:15px 0;
+}
+
+.order-btn{
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#f5c16c;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+footer{
+    background:#120c08;
+    text-align:center;
+    padding:25px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .content h1{
+        font-size:50px;
+    }
+
+    .content p{
+        font-size:18px;
+    }
+
+    nav{
+        flex-direction:column;
+    }
+
+    nav ul{
+        margin-top:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+    <nav>
+        <div class="logo">☕ Brew Haven</div>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h1>Freshly Brewed <span>Coffee</span></h1>
+
+        <p>
+            Experience the aroma of premium coffee beans,
+            handcrafted drinks, and cozy moments in every cup.
+        </p>
+
+        <button class="btn" onclick="welcomeMessage()">
+            Explore Menu
+        </button>
+    </div>
+
+</div>
+
+<section class="menu" id="menu">
+
+    <h2>Our Signature Drinks</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800">
+            <div class="card-content">
+                <h3>Cappuccino</h3>
+                <p>Rich espresso with creamy steamed milk.</p>
+                <div class="price">₹180</div>
+                <button class="order-btn"
+                onclick="order('Cappuccino')">Order Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=800">
+            <div class="card-content">
+                <h3>Latte</h3>
+                <p>Smooth coffee blended with silky milk foam.</p>
+                <div class="price">₹220</div>
+                <button class="order-btn"
+                onclick="order('Latte')">Order Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?w=800">
+            <div class="card-content">
+                <h3>Mocha</h3>
+                <p>Chocolate infused coffee with whipped cream.</p>
+                <div class="price">₹250</div>
+                <button class="order-btn"
+                onclick="order('Mocha')">Order Now</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>☕ Brew Haven Coffee | Open Daily 8 AM - 10 PM</h3>
+</footer>
+
+<script>
+function welcomeMessage(){
+    alert("Welcome to Brew Haven ☕");
+}
+
+function order(item){
+    alert(item + " added to your order!");
+}
+</script>
+
+</body>
+</html>
